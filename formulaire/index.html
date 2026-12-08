@@ -398,7 +398,7 @@ footer svg{height:24px;width:auto;color:#fff;display:block}
   <div class="pad hin"><div class="wrap"><div class="htext">
     <h1 class="hd">Au frais l’été<br><span class="bar">au chaud l’hiver</span></h1>
     <p class="from">À partir de</p>
-    <div class="price"><b class="fromp2">19,99€</b><span>/mois</span></div>
+    <div class="price"><b class="fromp2">9,90€</b><span>/mois</span></div>
     <p class="own small">Au bout de 72 mois, elle est à vous</p>
     <ul class="feat">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/></svg>Froid</li>
@@ -544,7 +544,7 @@ function result(){
  const per=Math.max(1,Math.ceil(st.surf/40)),n=st.config==='pieces'?Math.max(st.rooms,per):per,big=n>6||st.surf>250;
  const lieu=st.config==='pieces'?`${st.rooms} pièces, ${st.surf} m²`:`une pièce ouverte de ${st.surf} m²`;
  const Lg=st.logement,app=pl(n,'appareil','appareils');
- /* Tarifs provisoires : même grille pour les trois types (19,99 € +10 € par appareil) en attendant le catalogue */
+ /* Tarifs : grille catalogue sur 72 mois (split Kanion, mobile Dingyi), clim à eau sur devis */
  const O={
   split:{tab:n>1?'Multi-split':'Split mural',img:n>1?'chambre-2':'chambre',pos:n>1?'85%':'50%',
    d:n>1?`${n} splits muraux, un par pièce, reliés à un seul groupe extérieur. Réversibles : ils rafraîchissent l’été et chauffent l’hiver.`:'Un split mural fixé en hauteur, relié à un groupe extérieur. Réversible : il rafraîchit l’été et chauffe l’hiver.'},
