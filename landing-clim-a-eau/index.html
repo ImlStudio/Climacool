@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clim à eau · 5 raisons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  commercial, direct, impactant : la mensualité d'abord, comme les ads X-Water
+   IDEA   une story publicitaire déroulée en site : titres capitales italiques, bandeau rouge, prix énorme, pastilles rouges
+   PICTURE le climatiseur en grand sur fond bleu nuit, étiquettes fléchées et pastille de prix
+   COLOUR bleu nuit #14213f, rouge framboise #e23d5c, blanc, gris clair #eef1f5
+   TYPE   Archivo italique 900 condensé (titres) + Inter (texte) + mono pour les étiquettes
+   LAYOUT hero titre / produit ; sélecteur de chambres au centre de la page ; bandes alternées bleu nuit / clair */
+:root{color-scheme:light;--navy:#14213f;--navy2:#1c2d55;--red:#e23d5c;--red2:#c92c4b;--light:#eef1f5;--ink:#14213f;--mute:#5d6680;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.pad{padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hd{font-family:Inter,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.035em;line-height:.95;margin:0}
+.bar{display:inline-block;background:var(--red);color:#fff;padding:.06em .28em .1em;margin-top:.08em}
+.pill{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;padding:14px 26px;min-height:52px;font-size:17px;box-shadow:0 8px 24px rgb(226 61 92/.35);transition:transform .15s,background-color .15s;white-space:nowrap}
+.pill:hover{background:var(--red2);transform:translateY(-1px)}
+.pill svg{width:20px;height:20px;flex:none}
+.pill.w{background:#fff;color:var(--red);box-shadow:0 8px 24px rgb(0 0 0/.18)}
+.ck{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--red);flex:none}
+.ck svg{width:13px;height:13px}
+.small{font-family:Inter,sans-serif;font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.01em}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:#fff;color:var(--ink);border-bottom:1px solid #e3e7ee}
+.top .wrap{display:flex;align-items:center;gap:28px;min-height:76px}
+.logo{color:var(--navy);display:block}
+.logo svg{display:block;height:32px;width:auto}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav a{text-decoration:none;font-size:16px;font-weight:500;color:var(--ink)}
+.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.cta{display:inline-flex;align-items:center;background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:12px 20px;min-height:48px;border-radius:8px;white-space:nowrap}
+.cta:hover{background:var(--red2)}
+@media(max-width:900px){.nav{display:none}.cta{margin-left:auto}}
+@media(max-width:420px){.logo svg{height:26px}.cta{padding:10px 14px;font-size:15px}}
+/* hero */
+.hero{background:radial-gradient(120% 90% at 75% 45%,#24396b 0,var(--navy) 60%);color:#fff;overflow:hidden}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center;padding-block:clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(34px,4.3vw,66px)}
+.hero h1 .bar,.final h2 .bar{white-space:nowrap}
+.hero h1 .bar{font-size:.92em}
+.hsub{margin-top:18px}
+.price{display:flex;align-items:baseline;gap:6px;margin-top:26px;font-family:Inter,sans-serif;font-weight:900}
+.price b{font-size:clamp(64px,8vw,112px);line-height:.9;letter-spacing:-.02em}
+.price span{font-size:clamp(22px,2.4vw,32px)}
+.own{margin-top:8px;opacity:.9}
+.feat{list-style:none;padding:0;margin:26px 0 30px;display:grid;grid-template-columns:repeat(2,max-content);gap:10px 28px}
+.feat li{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:500}
+.feat svg{width:22px;height:22px;flex:none}
+.stage{position:relative;height:clamp(300px,40vw,540px)}
+.stage::after{content:"";position:absolute;left:8%;right:8%;bottom:6%;height:18%;background:radial-gradient(closest-side,rgb(255 255 255/.12),transparent);pointer-events:none}
+.prod{position:absolute;left:10%;right:10%;top:52%;transform:translateY(-50%);aspect-ratio:996/414}
+.prod img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 30px 40px rgb(0 0 0/.35))}
+.pt{position:absolute;left:var(--x);top:var(--y);width:10px;height:10px;margin:-5px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgb(255 255 255/.25);z-index:2}
+.pt::after{content:"";position:absolute;background:#fff;left:50%;width:1.5px;height:var(--len,34px)}
+.pt.t::after{bottom:100%}.pt.b::after{top:100%}
+.tag{position:absolute;left:50%;transform:translateX(-50%);background:#fff;color:var(--navy);font:600 13px/1 Inter,sans-serif;padding:9px 13px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 18px rgb(0 0 0/.2)}
+.pt.t .tag{bottom:calc(100% + var(--len,34px))}.pt.b .tag{top:calc(100% + var(--len,34px))}
+@media(max-width:820px){.hgrid{grid-template-columns:1fr}.stage{order:-1;height:62vw}.feat{grid-template-columns:1fr 1fr;gap:10px 14px}.feat li{font-size:15px}.tag{font-size:11px;padding:7px 10px}.pt{--len:22px}}
+@media(max-width:600px){.promo .opt{display:none}}
+/* 5 raisons */
+.r5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:36px}
+.r5 .claim{display:flex;flex-direction:column;gap:10px;padding:24px}
+.rn{font-weight:900;font-size:56px;line-height:1;color:var(--red)}
+.rt{font-weight:800;font-size:19px;line-height:1.2;text-transform:uppercase;letter-spacing:-.01em}
+.r5 .claim p+p{margin-top:0;opacity:.85;font-size:15px}
+@media(max-width:1100px){.r5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.r5{grid-template-columns:1fr}.r5 .claim{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 14px}.rn{font-size:40px}.rt{flex:1}.r5 .claim p+p{flex-basis:100%}}
+/* questionnaire */
+.qz[hidden],.rz[hidden]{display:none!important}
+.qz,.rz{max-width:920px;margin:32px auto 0}
+.qz{background:#fff;border-radius:24px;padding:clamp(22px,4vw,44px);min-height:430px;display:flex;flex-direction:column;box-shadow:0 20px 50px rgb(20 33 63/.08)}
+.prog{display:flex;gap:6px;margin-bottom:26px}
+.prog i{flex:1;height:4px;border-radius:2px;background:#dfe3ea}
+.prog i.on{background:var(--red)}
+.st{display:none;flex-direction:column;animation:qin .4s ease}
+.st.on{display:flex}
+@keyframes qin{from{opacity:0;transform:translateY(8px)}}
+.qk{font-size:14px;font-weight:600;color:var(--mute)}
+.qh{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;font-size:clamp(26px,3vw,36px);line-height:1;margin:6px 0 24px}
+.chs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chs.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.chx{text-align:left;border:2px solid #d6dbe4;background:#fff;border-radius:18px;padding:20px;min-height:112px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,background-color .15s,transform .15s}
+.chx b{font-size:19px;font-weight:800}
+.chx span{font-size:14px;color:var(--mute)}
+.chx:hover{border-color:var(--navy);transform:translateY(-2px)}
+.chx[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chx[aria-pressed=true] span{color:#c8d0e3}
+.surf{display:flex;align-items:baseline;gap:10px;border-bottom:3px solid var(--navy);max-width:300px;padding-bottom:6px}
+.surf input{font:900 clamp(52px,6vw,76px)/1 Inter,sans-serif;letter-spacing:-.04em;border:0;outline:0;width:100%;color:var(--navy);background:transparent;padding:0}
+.surf span{font-weight:800;font-size:26px;color:var(--mute)}
+input[type=range]{width:100%;max-width:520px;margin-top:26px;accent-color:var(--red);height:44px}
+.qhint{color:var(--mute);font-size:14px;margin-top:8px}
+.nb{display:none;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;padding:14px 18px;border-radius:16px;background:var(--light)}
+.nb.on{display:flex}
+.stp{display:flex;align-items:center;border:2px solid #d6dbe4;border-radius:999px;background:#fff}
+.stp button{width:46px;height:46px;border:0;background:none;font-size:22px}
+.stp output{min-width:36px;text-align:center;font-weight:900;font-size:22px}
+.qf{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:28px}
+.qback{border:0;background:none;color:var(--mute);font-weight:600;min-height:44px}
+.pill:disabled{opacity:.35;cursor:not-allowed;box-shadow:none;transform:none}
+.rz{background:var(--navy);color:#fff;border-radius:24px;overflow:hidden}
+.rz .rtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:22px clamp(22px,4vw,40px) 0}
+.rz .rtop p{opacity:.8;font-size:15px}
+.rz .redo{border:0;background:none;color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:600;min-height:40px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:14px clamp(22px,4vw,40px) 0}
+.tabs button{border:0;border-radius:999px;padding:9px 16px;min-height:40px;font-weight:700;font-size:14px;background:#24396b;color:#fff}
+.tabs button[aria-selected=true]{background:#fff;color:var(--navy)}
+.op{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.op{height:440px;margin-top:20px}
+.op .l{padding:28px clamp(22px,4vw,40px);display:flex;flex-direction:column;align-items:flex-start}
+.op .l .pill{margin-top:auto}
+.op .badge.alt{background:#24396b}
+.cmpl{padding:18px clamp(22px,4vw,40px) 8px;font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.02em}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 clamp(22px,4vw,40px)}
+.seg button{border:2px solid rgb(255 255 255/.35);background:transparent;color:#fff;border-radius:14px;min-height:60px;padding:8px 10px;font-weight:800;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:background-color .15s,border-color .15s}
+.seg button small{font-size:11px;font-weight:700;text-transform:uppercase;color:#ff8ea3}
+.seg button:hover{border-color:#fff}
+.seg button[aria-selected=true]{background:#fff;color:var(--navy);border-color:#fff}
+.seg button[aria-selected=true] small{color:var(--red)}
+.op .badge{display:inline-block;background:var(--red);color:#fff;font-weight:800;text-transform:uppercase;font-size:13px;padding:5px 12px;margin-bottom:10px}
+.op .t{font-weight:900;text-transform:uppercase;letter-spacing:-.03em;font-size:clamp(36px,4.4vw,56px);line-height:.95}
+.op .w{margin-top:10px;opacity:.9;max-width:44ch}
+.op .price{margin-top:20px}
+.op .price b{font-size:clamp(48px,5.6vw,76px)}
+.op .soon{margin-top:18px;font-weight:800;font-size:22px}
+.op .note{margin-top:14px;background:#24396b;border-radius:12px;padding:12px 14px;font-size:14px}
+.op .pill{margin-top:20px}
+.op .r{position:relative;min-height:340px;background:var(--navy2);overflow:hidden}
+.op .r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.op .r .cap{position:absolute;left:16px;bottom:16px;right:16px;width:max-content;max-width:calc(100% - 32px);background:#fff;color:var(--navy);font-weight:700;font-size:14px;border-radius:999px;padding:8px 14px;opacity:1}
+.op .r .big{font-weight:900;text-transform:uppercase;font-size:clamp(28px,3vw,40px);line-height:1}
+@media(max-width:760px){.op{height:auto}.op .l{height:470px}.op .r{min-height:56vw}.seg button{font-size:14px;min-height:56px}.chs,.chs.two{grid-template-columns:1fr}.chx{min-height:0;padding:16px}.qz{min-height:0}.op{grid-template-columns:1fr}.op .r{order:-1}}
+/* hero photo */
+.hero{position:relative;background:#121e38;color:#fff;overflow:hidden;min-height:clamp(560px,50vw,880px);display:flex;align-items:center}
+.hbg{position:absolute;inset:0}
+.hbg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;opacity:0;transition:opacity 1.1s ease}
+.hbg img.on{opacity:1}
+.from{font-weight:800;text-transform:uppercase;font-size:clamp(16px,1.5vw,20px);margin-top:26px}
+.from+.price{margin-top:2px}
+.hnav{position:absolute;right:max(5vw,16px);bottom:24px;z-index:4;display:flex;align-items:center;gap:12px}
+.hnav .lab{background:#fff;color:var(--navy);font-weight:700;font-size:14px;border-radius:999px;padding:8px 16px}
+.hnav button{width:12px;height:12px;border-radius:50%;border:0;padding:0;background:rgb(255 255 255/.45)}
+.hnav button[aria-current=true]{background:#fff;width:28px;border-radius:6px}
+.hnav .hit{padding:16px 0;background:none;width:auto;height:auto}
+.hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#121e38 0,#121e38 var(--g1,47%),rgb(18 30 56/.7) calc(var(--g1,47%) + 7%),rgb(18 30 56/.25) calc(var(--g1,47%) + 13%),rgb(18 30 56/0) calc(var(--g1,47%) + 19%));pointer-events:none}
+.hbg .pt{z-index:2}
+.hin{position:relative;z-index:3;width:100%;padding-block:56px}
+.htext{max-width:560px}
+@media(max-width:820px){.hero{display:block;min-height:0}.hbg{position:relative;height:calc(96vw + 56px)}.hbg img{top:56px;height:calc(100% - 56px)}.hnav{top:calc(96vw + 12px);bottom:auto;right:16px}.hbg::after{background:linear-gradient(180deg,#121e38 56px,rgb(18 30 56/0) 22%,rgb(18 30 56/0) 58%,#121e38 100%)}.hin{padding-block:8px 48px}}
+@media(max-width:820px){.hnav{display:none}}
+/* chambres */
+.calc{background:var(--light);padding-block:clamp(56px,7vw,100px)}
+.calc .head{text-align:center}
+.calc h2{font-size:clamp(38px,5.4vw,76px)}
+.calc .lead{color:var(--mute);font-size:18px;margin-top:16px}
+.rooms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:900px;margin:36px auto 0}
+.room{border:2px solid #d6dbe4;background:#fff;border-radius:18px;padding:18px 8px 16px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:120px;transition:border-color .15s,background-color .15s,transform .15s}
+.room b{font-family:Inter,sans-serif;font-weight:900;font-size:clamp(40px,5vw,60px);line-height:1}
+.room span{font-size:14px;font-weight:600;color:var(--mute)}
+.room em{font-style:normal;font-size:13px;color:var(--red);font-weight:700}
+.room:hover{border-color:var(--navy);transform:translateY(-2px)}
+.room[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.room[aria-pressed=true] span{color:#c8d0e3}
+.room[aria-pressed=true] em{color:#ff8ea3}
+.res{max-width:900px;margin:22px auto 0;background:var(--navy);color:#fff;border-radius:24px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.res .l{padding:clamp(24px,4vw,44px)}
+.res .k{font-size:15px;opacity:.8}
+.res .price{margin-top:6px}
+.res .price b{font-size:clamp(60px,7vw,96px)}
+.res ul{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:10px}
+.res li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.res li .ck{margin-top:1px}
+.res .r{background:radial-gradient(90% 80% at 50% 50%,#2a4178,var(--navy2));position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px 18px;gap:6px}
+.units{display:grid;grid-template-columns:repeat(var(--c,1),minmax(0,1fr));gap:14px 12px;width:100%;max-width:340px}
+.units img{width:100%;height:auto;filter:drop-shadow(0 8px 10px rgb(0 0 0/.3));animation:pop .4s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+.res .r .ext{width:46%;max-width:140px;margin-top:6px}
+.res .r .cap{font-size:13px;opacity:.75;margin-top:8px;text-align:center}
+.more{text-align:center;margin-top:18px;color:var(--mute);font-size:15px}
+.more a{color:var(--navy);font-weight:600}
+.legal{max-width:900px;margin:14px auto 0;font-size:12px;color:var(--mute);text-align:center}
+@media(max-width:760px){.rooms{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.room{min-height:92px;padding:12px 2px;border-radius:14px}.room span{font-size:11px}.room em{font-size:11px}.res{grid-template-columns:1fr}.res .r{order:-1;padding:20px}}
+/* problème / solution */
+.ps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#fff}
+.ps>div{padding:clamp(48px,6vw,88px) max(5vw,16px);display:flex;flex-direction:column;align-items:center;text-align:center}
+.ps .sol{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.ps h2{font-size:clamp(34px,4vw,56px)}
+.ps .chips{display:flex;flex-direction:column;gap:10px;margin-top:28px;align-items:center}
+.ps .chips span{border:1.5px solid var(--navy);border-radius:999px;padding:9px 18px;font-weight:500;position:relative}
+.ps .chips span::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;background:var(--red);transform:rotate(-3deg)}
+.ps .sol img{width:min(100%,460px);height:auto;margin:20px 0 6px;filter:drop-shadow(0 24px 30px rgb(0 0 0/.35))}
+@media(max-width:760px){.ps{grid-template-columns:1fr}}
+/* claims */
+.claims{background:var(--navy);color:#fff;padding-block:clamp(56px,7vw,100px);border-top:1px solid #253762}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.claim{background:var(--navy2);border-radius:20px;padding:28px}
+.claim .hd{font-size:clamp(28px,3vw,38px)}
+.claim p{margin-top:12px;opacity:.85}
+.claims h2{font-size:clamp(38px,5vw,72px)}
+@media(max-width:820px){.cgrid{grid-template-columns:1fr}}
+/* gamme */
+.gamme{padding-block:clamp(56px,7vw,100px)}
+.gamme h2{font-size:clamp(38px,5vw,72px)}
+.ggrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
+.g{background:var(--light);border-radius:20px;padding:20px;display:flex;flex-direction:column}
+.g img{width:100%;height:170px;object-fit:contain}
+.g .hd{font-size:26px;margin-top:8px}
+.g p{color:var(--mute);font-size:15px;margin:8px 0 16px}
+.g .from{margin-top:auto;font-weight:700;color:var(--red)}
+@media(max-width:960px){.ggrid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.ggrid{grid-template-columns:1fr}}
+/* étapes */
+.steps{background:var(--light);padding-block:clamp(56px,7vw,100px)}
+.steps h2{font-size:clamp(38px,5vw,72px)}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.s{background:#fff;border-radius:20px;padding:28px;overflow:hidden}
+.s img{display:block;width:calc(100% + 56px);margin:-28px -28px 20px;aspect-ratio:16/10;object-fit:cover}
+.s .n{font-family:Inter,sans-serif;font-weight:900;font-size:64px;line-height:1;color:var(--red)}
+.s h3{font-size:22px;margin:10px 0 8px}
+.s p{color:var(--mute)}
+@media(max-width:820px){.sgrid{grid-template-columns:1fr}}
+/* faq */
+.faq{padding-block:clamp(56px,7vw,100px)}
+.faq h2{font-size:clamp(38px,5vw,72px)}
+.faq details{border-bottom:1px solid #dfe3ea;padding:18px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
+.faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--red)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin-top:10px;color:var(--mute);max-width:70ch}
+.fwrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
+@media(max-width:820px){.fwrap{grid-template-columns:1fr}}
+/* cta final */
+.final{background:var(--navy);color:#fff;border-bottom:1px solid #253762;padding-block:clamp(56px,7vw,96px)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.final h2{font-size:clamp(34px,4.4vw,64px)}
+.final .bar{background:var(--red)}
+.final .lead{margin-top:16px;font-size:18px}
+.conf{margin-top:22px;background:rgb(255 255 255/.15);border-radius:14px;padding:14px 18px;font-weight:600}
+form{background:#fff;color:var(--ink);border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form label{display:grid;gap:6px;font-size:14px;font-weight:600}
+form .full{grid-column:1/-1}
+form input,form select{font:16px Inter,sans-serif;border:1.5px solid #d6dbe4;border-radius:12px;padding:12px 14px;min-height:48px;background:#fff;color:var(--ink)}
+form input:focus,form select:focus{outline:0;border-color:var(--navy)}
+form .pill{justify-self:start;margin-top:6px}
+.ok{grid-column:1/-1;font-size:14px;color:var(--mute);min-height:20px}
+@media(max-width:820px){.fgrid{grid-template-columns:1fr}}
+@media(max-width:480px){form{grid-template-columns:1fr}}
+footer{background:var(--navy);color:#b8c1d6;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;padding-block:26px}
+footer svg{height:24px;width:auto;color:#fff;display:block}
+.sticky{display:none}
+@media(max-width:760px){.sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;justify-content:center}.sticky .pill{width:100%;justify-content:center}footer{padding-bottom:80px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<style>
+/* landing 5 raisons */
+.promo2{background:var(--navy);color:#fff;font-size:14px}
+.promo2 .wrap{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;padding-block:9px}
+.promo2 span{white-space:nowrap}
+@media(max-width:760px){.promo2 .o2,.promo2 .o3{display:none}}
+.lhero{background:var(--navy);color:#fff;overflow:hidden}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(44px,6vw,84px)}
+.lhero h1{font-size:clamp(36px,4.6vw,64px)}
+.lhero .sub{font-size:18px;opacity:.9;margin-top:18px;max-width:46ch}
+.kf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:28px 0}
+.kf div{background:var(--navy2);border-radius:16px;padding:16px}
+.kf b{display:block;font-weight:900;font-size:clamp(26px,2.6vw,34px);line-height:1;letter-spacing:-.02em}
+.kf span{font-size:14px;opacity:.85}
+.lhero img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;display:block}
+.reas2{font-size:14px;opacity:.8;margin-top:16px}
+@media(max-width:860px){.lgrid{grid-template-columns:1fr}.lhero .lim{order:-1}}
+.probl{padding-block:clamp(56px,7vw,100px);text-align:center}
+.probl h2,.five h2,.offer h2,.cmp h2,.lfaq h2{font-size:clamp(32px,4.2vw,58px)}
+.probl .lead{margin:18px auto 0}
+.pc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px;text-align:left}
+.pc div{background:var(--light);border-radius:18px;padding:24px}
+.pc .x{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;margin-bottom:12px}
+.pc b{display:block;font-size:18px;margin-bottom:6px}
+.pc p{color:var(--mute);font-size:15px}
+.hook{margin-top:34px;font-weight:900;text-transform:uppercase;font-size:clamp(22px,2.6vw,32px);letter-spacing:-.02em}
+@media(max-width:820px){.pc{grid-template-columns:1fr}}
+.five{background:var(--light);padding-block:clamp(56px,7vw,100px)}
+.rs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(40px,6vw,72px)}
+.rs:nth-of-type(even) .rimg{order:2}
+.rimg img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;display:block}
+.rnum{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;font-size:26px}
+.rs h3{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;font-size:clamp(26px,3vw,40px);line-height:1.02;margin:16px 0 14px}
+.rs p.t2{font-size:17px;color:var(--mute);max-width:52ch}
+.rs ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.rs li{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.rs li .ck{background:var(--navy);color:#fff;margin-top:1px}
+.stps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.stps div{background:#fff;border-radius:14px;padding:14px}
+.stps b{display:block;color:var(--red);font-weight:900;font-size:13px;text-transform:uppercase}
+.stps span{font-weight:600}
+@media(max-width:820px){.rs{grid-template-columns:1fr}.rs:nth-of-type(even) .rimg{order:0}}
+.offer{padding-block:clamp(56px,7vw,100px)}
+.ocard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:36px;border-radius:24px;overflow:hidden;background:var(--navy);color:#fff}
+.ocard img{width:100%;height:100%;min-height:340px;object-fit:cover;display:block}
+.ocard .l{padding:clamp(24px,4vw,44px)}
+.ocard .nm{font-weight:900;text-transform:uppercase;font-size:clamp(28px,3vw,40px);line-height:1}
+.ocard .ds{opacity:.85;margin-top:10px}
+.ocard ul{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:10px}
+.ocard li{display:flex;gap:10px}
+@media(max-width:820px){.ocard{grid-template-columns:1fr}.ocard img{min-height:56vw}}
+.cmp{background:var(--light);padding-block:clamp(56px,7vw,100px)}
+.tw{overflow-x:auto;margin-top:32px}
+.cmp table{width:100%;border-collapse:separate;border-spacing:0;min-width:620px;background:#fff;border-radius:20px;overflow:hidden}
+.cmp th,.cmp td{padding:16px 14px;text-align:center;border-bottom:1px solid #e3e7ee}
+.cmp th:first-child,.cmp td:first-child{text-align:left;font-weight:600}
+.cmp thead th{font-size:14px;color:var(--mute)}
+.cmp thead th.me{background:var(--navy);color:#fff;font-size:16px;font-weight:800}
+.cmp td.me{background:#f3f5f9}
+.cmp tbody tr:last-child td{border-bottom:0}
+.y,.no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:800;font-size:14px}
+.y{background:var(--navy);color:#fff}.no{background:#fde2e7;color:var(--red)}
+.lfaq{padding-block:clamp(56px,7vw,100px)}
+.lfaq details{border-bottom:1px solid #dfe3ea;padding:18px 0}
+.lfaq summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.lfaq summary::-webkit-details-marker{display:none}
+.lfaq summary::after{content:"+";font-size:24px;line-height:1;color:var(--red)}
+.lfaq details[open] summary::after{content:"–"}
+.lfaq details p{margin-top:10px;color:var(--mute);max-width:70ch}
+.lend{background:var(--navy);color:#fff;text-align:center;padding-block:clamp(56px,7vw,96px)}
+.lend h2{font-size:clamp(32px,4.2vw,58px)}
+.lend .pbtns{justify-content:center;display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.lend ul{list-style:none;padding:0;margin:26px auto 0;display:flex;gap:10px 24px;justify-content:center;flex-wrap:wrap;font-weight:600}
+.lend li{display:flex;gap:8px;align-items:center}
+.credit{font-size:13px;opacity:.75;margin-top:22px}
+.ghostw{display:inline-flex;align-items:center;min-height:52px;padding:14px 22px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:inset 0 0 0 2px #fff;color:#fff}
+.note-ph{font-size:12px;color:var(--mute);margin-top:10px}
+</style></head>
+<body>
+<div class="promo2 pad"><div class="wrap"><span class="o1">✓ <b>Livraison et installation offertes</b></span><span class="o2">✓ 100 % intérieure, sans groupe extérieur</span><span class="o3">✓ Aucune démarche en copropriété</span></div></div>
+<main id="top">
+<section class="probl pad"><div class="wrap">
+  <h2 class="hd">Vous voulez la clim&nbsp;?<br><span class="bar">Votre façade, elle, dit non.</span></h2>
+  <p class="lead">Les solutions classiques imposent toutes un compromis.</p>
+  <div class="pc">
+    <div><span class="x">✕</span><b>Le split classique</b><p>Un groupe extérieur en façade ou sur le balcon, souvent soumis à l’accord de la copropriété.</p></div>
+    <div><span class="x">✕</span><b>La clim mobile</b><p>Bruyante, encombrante, avec une gaine qui garde la fenêtre entrouverte.</p></div>
+    <div><span class="x">✕</span><b>Les travaux</b><p>Carottage du mur, liaisons apparentes, démarches : beaucoup de contraintes pour un peu de fraîcheur.</p></div>
+  </div>
+  <p class="hook">Et si tout restait à l’intérieur&nbsp;?</p>
+</div></section>
+
+<section class="five pad" id="raisons"><div class="wrap">
+  <h2 class="hd">Les 5 raisons<br><span class="bar">de passer à la clim à eau</span></h2>
+  <div class="rs"><div class="rimg"><img src="img/hero.jpg" alt="" style="object-position:70% center"></div>
+  <div><span class="rnum">1</span><h3>100 % intérieure, zéro travaux en façade</h3><p class="t2">Toute l’installation reste à l’intérieur du logement : pas de groupe extérieur, pas de carottage dans le mur, pas de liaisons frigorifiques qui traversent la façade. Le système se raccorde à vos arrivées et évacuations d’eau existantes.</p><ul><li><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7.5l2.6 2.5L11 4.5"/></svg></span>Aucun groupe extérieur</li><li><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7.5l2.6 2.5L11 4.5"/></svg></span>Aucun perçage de façade</li><li><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7.5l2.6 2.5L11 4.5"/></svg></span>L’aspect extérieur de votre logement reste inchangé</li></ul></div></div><div class="rs"><div class="rimg"><img src="img/hero-eau.jpg" alt="" style="object-position:70% center"></div>
+  <div><span class="rnum">2</span><h3>Un vrai gain de place</h3><p class="t2">Fini le gros groupe extérieur. Le module compresseur, refroidi par eau, est compact : il se loge dans un placard ou sous un plan de travail. Dans la pièce, seule l’unité murale reste visible.</p><ul><li><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7.5l2.6 2.5L11 4.5"/></svg></span>Module compresseur compact</li><li><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7.5l2.6 2.5L11 4.5"/></svg></span>Se range dans un placard existant</li><li><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7.5l2.6 2.5L11 4.5"/></svg></span>Rien sur le balcon ni sur la terrasse</li></ul></div></div><div class="rs"><div class="rimg"><img src="img/chambre-2.jpg" alt="" style="object-position:20% center"></div>
+  <div><span class="rnum">3</span><h3>En copropriété, aucun accord à demander</h3><p class="t2">Rien n’est installé en façade, sur un balcon ou sur les parties communes. Vous n’avez pas besoin de faire voter votre projet en assemblée générale : vous décidez, nous installons.</p><ul><li><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7.5l2.6 2.5L11 4.5"/></svg></span>Pas de vote en assemblée générale</li><li><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7.5l2.6 2.5L11 4.5"/></svg></span>Aucune modification des parties communes</li><li><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7.5l2.6 2.5L11 4.5"/></svg></span>Idéale en appartement</li></ul></div></div><div class="rs"><div class="rimg"><img src="img/salon-ete.jpg" alt="" style="object-position:68% center"></div>
+  <div><span class="rnum">4</span><h3>Moins d’énergie consommée</h3><p class="t2">L’eau évacue la chaleur bien plus efficacement que l’air. Le condenseur refroidi par eau permet au compresseur de travailler moins pour produire la même fraîcheur, même pendant les fortes chaleurs.</p><ul><li><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7.5l2.6 2.5L11 4.5"/></svg></span>Meilleur rendement qu’un condenseur à air</li><li><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7.5l2.6 2.5L11 4.5"/></svg></span>Moins d’électricité consommée</li><li><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7.5l2.6 2.5L11 4.5"/></svg></span>Performances stables par forte chaleur</li></ul></div></div><div class="rs"><div class="rimg"><img src="img/detail.jpg" alt="" style="object-position:50% center"></div>
+  <div><span class="rnum">5</span><h3>Livraison et installation offertes</h3><p class="t2">Vous ne vous occupez de rien. Un technicien Climacool livre votre clim à eau, l’installe, la raccorde et la met en service. Vous profitez de la fraîcheur dès son départ.</p><div class="stps"><div><b>Étape 1</b><span>Vous choisissez</span></div><div><b>Étape 2</b><span>On livre</span></div><div><b>Étape 3</b><span>On installe et on raccorde</span></div><div><b>Étape 4</b><span>Vous profitez</span></div></div></div></div>
+  <p class="note-ph">Photos provisoires, à remplacer par les visuels dédiés à chaque raison.</p>
+</div></section>
+
+<section class="offer pad" id="offre"><div class="wrap">
+  <h2 class="hd">Notre offre<br><span class="bar">clim à eau</span></h2>
+  <div class="ocard">
+    <img src="img/hero-eau.jpg" alt="" style="object-position:72% center">
+    <div class="l">
+      <p class="nm">Clim à eau Climacool</p>
+      <p class="ds">Unité murale et module compresseur refroidi par eau, 100 % intérieurs.</p>
+      <div class="price" style="margin-top:22px"><b style="font-size:clamp(40px,4.4vw,60px)">Tarif sur devis</b></div>
+      <p class="own small">Adapté à votre logement après la visite technique</p>
+      <ul><li><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7.5l2.6 2.5L11 4.5"/></svg></span>Livraison et installation offertes</li><li><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7.5l2.6 2.5L11 4.5"/></svg></span>Raccordement et mise en service</li><li><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7.5l2.6 2.5L11 4.5"/></svg></span>Aucun groupe extérieur</li><li><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7.5l2.6 2.5L11 4.5"/></svg></span>Aucune démarche en copropriété</li></ul>
+      <a class="pill" href="#contact">Je réserve ma visite <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 4l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</div></section>
+
+<section class="steps pad"><div class="wrap">
+  <h2 class="hd">Simple comme<br><span class="bar">1, 2, 3</span></h2>
+  <div class="sgrid">
+    <div class="s"><div class="n">1</div><h3>Vous nous contactez</h3><p>Un conseiller valide votre projet et fixe la visite technique.</p></div>
+    <div class="s"><div class="n">2</div><h3>On livre et on installe</h3><p>Unité murale, module compresseur, raccordement à l’eau et mise en service.</p></div>
+    <div class="s"><div class="n">3</div><h3>Vous profitez</h3><p>La fraîcheur tout l’été, dans une ambiance calme.</p></div>
+  </div>
+</div></section>
+
+<section class="cmp pad" id="comparatif"><div class="wrap">
+  <h2 class="hd">La clim à eau<br><span class="bar">face aux autres solutions</span></h2>
+  <div class="tw"><table><thead><tr><th></th><th class="me">Clim à eau Climacool</th><th>Split classique</th><th>Clim mobile</th></tr></thead><tbody><tr><td>Aucun groupe extérieur</td><td class="me"><i class="y">✓</i></td><td><i class="no">✕</i></td><td><i class="y">✓</i></td></tr><tr><td>Aucun perçage de façade</td><td class="me"><i class="y">✓</i></td><td><i class="no">✕</i></td><td><i class="y">✓</i></td></tr><tr><td>Sans accord de copropriété</td><td class="me"><i class="y">✓</i></td><td><i class="no">✕</i></td><td><i class="y">✓</i></td></tr><tr><td>Fenêtre fermée, sans gaine</td><td class="me"><i class="y">✓</i></td><td><i class="y">✓</i></td><td><i class="no">✕</i></td></tr><tr><td>Silencieuse dans la pièce</td><td class="me"><i class="y">✓</i></td><td><i class="y">✓</i></td><td><i class="no">✕</i></td></tr></tbody></table></div>
+</div></section>
+
+<section class="lfaq pad" id="faq"><div class="wrap fwrap">
+  <h2 class="hd">Vos<br><span class="bar">questions</span></h2>
+  <div>
+    <details><summary>Combien ça coûte&nbsp;?</summary><p>Le tarif dépend de votre logement et de la puissance nécessaire : il vous est communiqué sur devis, après la visite technique. La livraison et l’installation sont offertes.</p></details>
+    <details><summary>Où est installé le module compresseur&nbsp;?</summary><p>Dans un placard, sous un plan de travail ou dans un local technique, à proximité d’une arrivée et d’une évacuation d’eau.</p></details>
+    <details><summary>Faut-il l’accord de la copropriété&nbsp;?</summary><p>Non : rien n’est installé en façade ni sur les parties communes.</p></details>
+    <details><summary>La clim à eau consomme-t-elle beaucoup d’eau&nbsp;?</summary><p>Votre conseiller vous indique la consommation du modèle adapté à votre logement lors de la visite technique.</p></details>
+    <details><summary>Qui s’occupe de l’installation&nbsp;?</summary><p>Un technicien Climacool livre, installe, raccorde et met en service votre clim à eau. Vous n’avez rien à faire.</p></details>
+  </div>
+</div></section>
+
+<section class="final pad" id="contact"><div class="wrap fgrid">
+  <div>
+    <h2 class="hd">Envie de passer<br><span class="bar">à la clim à eau&nbsp;?</span></h2>
+    <p class="lead">Laissez vos coordonnées, un conseiller vous rappelle pour fixer la visite technique.</p>
+    <div class="conf">Votre sélection : clim à eau</div>
+  </div>
+  <form id="cf" novalidate>
+    <label>Prénom et nom<input id="fn" autocomplete="name"></label>
+    <label>Téléphone<input id="ft" type="tel" autocomplete="tel"></label>
+    <label>Code postal<input id="fz" inputmode="numeric" autocomplete="postal-code"></label>
+    <label>Logement<select id="fr"><option>Appartement en copropriété</option><option>Maison individuelle</option><option>Location</option></select></label>
+    <button class="pill" type="submit">Être rappelé gratuitement</button>
+    <p class="ok" id="ok" role="status"></p>
+  </form>
+</div></section>
+
+<section class="lend pad"><div class="wrap">
+  <h2 class="hd">La fraîcheur sans groupe extérieur<br><span class="bar">livrée et installée</span></h2>
+  <div class="pbtns"><a class="pill" href="#offre">Découvrir l’offre <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 4l6 6-6 6"/></svg></a><a class="ghostw" href="#contact">Être rappelé</a></div>
+  <ul><li><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7.5l2.6 2.5L11 4.5"/></svg></span>Livraison offerte</li><li><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7.5l2.6 2.5L11 4.5"/></svg></span>Installation offerte</li><li><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7.5l2.6 2.5L11 4.5"/></svg></span>100 % intérieure</li><li><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7.5l2.6 2.5L11 4.5"/></svg></span>Aucune démarche en copropriété</li></ul>
+  
+</div></section>
+</main>
+<footer class="pad"><div class="wrap"><span id="flogo"></span><span>© Climacool · Mentions légales · Conditions de financement</span></div></footer>
+<script>
+{
+const L={"neutre": ["M297.75,164.6c-27.61,0-50,22.39-50,50s22.39,50,50,50,50-22.39,50-50-22.39-50-50-50ZM297.75,244.6c-16.57,0-30-13.43-30-30s13.43-30,30-30,30,13.43,30,30-13.43,30-30,30Z", "M297.81,98.38s-.04,0-.06,0v30s.04,0,.06,0c24.85,0,45,20.15,45,45,0,1.1-.05,2.18-.13,3.26h30.05c.05-1.08.08-2.17.08-3.26,0-41.42-33.58-75-75-75Z", "M197.09,156.49s-.02.03-.03.05l25.99,14.99s.02-.03.03-.05c12.42-21.53,39.93-28.92,61.46-16.5.95.55,1.86,1.14,2.76,1.74l15.01-26.03c-.91-.58-1.84-1.15-2.78-1.7-35.88-20.69-81.75-8.38-102.44,27.51Z", "M197.1,272.72s.02.03.03.05l25.97-15.01s-.02-.03-.03-.05c-12.44-21.52-5.08-49.04,16.44-61.48.95-.55,1.92-1.05,2.89-1.52l-15.04-26.01c-.96.5-1.92,1.01-2.87,1.56-35.86,20.73-48.13,66.6-27.4,102.47Z", "M297.76,330.83s.04,0,.06,0l-.02-30s-.04,0-.06,0c-24.85.01-45.01-20.12-45.02-44.98,0-1.1.05-2.18.13-3.26l-30.05.02c-.05,1.08-.08,2.17-.08,3.26.02,41.42,33.62,74.98,75.04,74.96Z", "M398.41,272.71s.02-.03.03-.05l-25.99-14.99s-.02.03-.03.05c-12.42,21.53-39.93,28.92-61.46,16.5-.95-.55-1.86-1.14-2.76-1.74l-15.01,26.03c.91.58,1.84,1.15,2.78,1.7,35.88,20.69,81.75,8.38,102.44-27.51Z", "M398.4,156.48s-.02-.03-.03-.05l-25.97,15.01s.02.03.03.05c12.44,21.52,5.08,49.04-16.44,61.48-.95.55-1.92,1.05-2.89,1.52l15.04,26.01c.96-.5,1.92-1.01,2.87-1.56,35.86-20.73,48.13-66.6,27.4-102.47Z"], "hiver": ["M293.19,164.6c-27.61,0-50,22.39-50,50s22.39,50,50,50,50-22.39,50-50-22.39-50-50-50ZM293.19,244.6c-16.57,0-30-13.43-30-30s13.43-30,30-30,30,13.43,30,30-13.43,30-30,30Z", "M379.31,161.46s.03-.01.05-.02l-10.26-28.19s-.03.01-.05.02c-23.35,8.5-49.18-3.54-57.68-26.89-.38-1.03-.7-2.07-.99-3.11l-28.23,10.28c.33,1.03.66,2.07,1.04,3.09,14.17,38.92,57.21,58.99,96.13,44.81Z", "M290.7,116.67s0-.04,0-.06l-29.55-5.19s0,.04,0,.06c-4.3,24.48-27.63,40.83-52.11,36.53-1.08-.19-2.14-.43-3.19-.69l-5.2,29.59c1.06.23,2.12.46,3.2.65,40.8,7.17,79.68-20.09,86.85-60.88Z", "M208.91,165.85s-.03-.02-.04-.03l-19.27,22.99s.03.02.04.03c19.05,15.97,21.54,44.35,5.58,63.39-.71.84-1.44,1.64-2.2,2.42l23.03,19.3c.73-.8,1.46-1.61,2.16-2.45,26.61-31.74,22.45-79.05-9.3-105.66Z", "M207.09,267.77s-.03.01-.05.02l10.28,28.19s.03-.01.05-.02c23.35-8.51,49.18,3.52,57.69,26.87.38,1.03.7,2.07.99,3.11l28.23-10.29c-.33-1.03-.67-2.06-1.04-3.09-14.19-38.92-57.24-58.96-96.15-44.78Z", "M295.67,312.53s0,.04,0,.06l29.55,5.19s0-.04,0-.06c4.3-24.48,27.63-40.83,52.11-36.53,1.08.19,2.14.43,3.19.69l5.2-29.59c-1.06-.23-2.12-.46-3.2-.65-40.8-7.17-79.68,20.09-86.85,60.88Z", "M377.46,263.35s.03.02.04.03l19.27-22.99s-.03-.02-.04-.03c-19.05-15.97-21.54-44.35-5.58-63.39.71-.84,1.44-1.64,2.2-2.42l-23.03-19.3c-.73.8-1.46,1.61-2.16,2.45-26.61,31.74-22.45,79.05,9.3,105.66Z"], "ete": ["M297.75,164.59c-27.61,0-50,22.39-50,50s22.39,50,50,50,50-22.39,50-50-22.39-50-50-50ZM297.75,244.59c-16.57,0-30-13.43-30-30s13.43-30,30-30,30,13.43,30,30-13.43,30-30,30Z", "M336.45,83.33s-.03-.03-.04-.04l-21.21,21.21s.03.03.04.04c17.57,17.57,17.57,46.07,0,63.64-.78.78-1.58,1.51-2.4,2.21l21.25,21.25c.8-.73,1.59-1.47,2.36-2.25,29.29-29.29,29.29-76.78,0-106.07Z", "M204.54,116s-.04.01-.05.02l7.78,28.97s.04-.01.05-.02c24-6.44,48.69,7.79,55.13,31.79.28,1.06.51,2.12.72,3.18l29.02-7.79c-.24-1.06-.48-2.12-.77-3.17-10.74-40-51.88-63.73-91.88-52.99Z", "M165.49,245.03s0,.04-.01.05l28.98,7.75s0-.04.01-.05c6.42-24.01,31.09-38.27,55.1-31.85,1.06.28,2.1.62,3.12.97l7.76-29.03c-1.03-.32-2.07-.64-3.13-.92-40.02-10.7-81.13,13.07-91.83,53.08Z", "M259.11,345.87s.03.03.04.04l21.2-21.22s-.03-.03-.04-.04c-17.58-17.56-17.6-46.06-.03-63.64.78-.78,1.58-1.51,2.4-2.22l-21.26-21.24c-.8.73-1.59,1.48-2.36,2.25-29.27,29.3-29.25,76.79.06,106.07Z", "M390.96,313.19s.04-.01.05-.02l-7.78-28.97s-.04.01-.05.02c-24,6.44-48.69-7.79-55.13-31.79-.28-1.06-.51-2.12-.72-3.18l-29.02,7.79c.24,1.06.48,2.12.77,3.17,10.74,40,51.88,63.73,91.88,52.99Z", "M430.01,184.16s0-.04.01-.05l-28.98-7.75s0,.04-.01.05c-6.42,24.01-31.09,38.27-55.1,31.85-1.06-.28-2.1-.62-3.12-.97l-7.76,29.03c1.03.32,2.07.64,3.13.92,40.02,10.7,81.13-13.07,91.83-53.08Z"], "word": ["M513.89,272.75c-8.31,0-16.02-1.45-23.12-4.34s-13.31-6.97-18.62-12.23c-5.31-5.26-9.44-11.39-12.39-18.38-2.95-7-4.42-14.54-4.42-22.65s1.47-15.65,4.42-22.65c2.94-7,7.05-13.07,12.31-18.23,5.26-5.15,11.44-9.18,18.54-12.07,7.1-2.89,14.81-4.34,23.12-4.34,8.84,0,16.7,1.42,23.59,4.26,6.89,2.84,12.91,6.73,18.07,11.68l-16.57,16.73c-2.95-3.16-6.5-5.63-10.65-7.42-4.16-1.79-8.97-2.68-14.44-2.68-4.84,0-9.29.82-13.33,2.45-4.05,1.63-7.52,3.97-10.42,7.02-2.9,3.05-5.16,6.73-6.79,11.05-1.63,4.32-2.44,9.05-2.44,14.2s.81,10.05,2.44,14.36c1.63,4.32,3.89,8,6.79,11.05,2.89,3.05,6.36,5.42,10.42,7.1,4.05,1.68,8.49,2.52,13.33,2.52,5.68,0,10.62-.89,14.83-2.68,4.21-1.79,7.84-4.26,10.89-7.42l16.73,16.73c-5.36,4.95-11.49,8.84-18.38,11.68-6.89,2.84-14.86,4.26-23.91,4.26Z", "M567.54,271.02v-114.57h24.15v114.57h-24.15Z", "M620.88,183.75c-3.79,0-6.92-1.29-9.39-3.87-2.47-2.58-3.71-5.71-3.71-9.39s1.24-6.94,3.71-9.47c2.47-2.52,5.6-3.79,9.39-3.79s6.89,1.26,9.31,3.79c2.42,2.52,3.63,5.68,3.63,9.47s-1.21,6.81-3.63,9.39c-2.42,2.58-5.52,3.87-9.31,3.87ZM608.73,271.02v-76.69h24.15v76.69h-24.15Z", "M649.91,271.02v-76.69h24.15v76.69h-24.15ZM698.99,271.02v-44.82c0-3.89-1.18-6.92-3.55-9.07-2.37-2.16-5.29-3.24-8.76-3.24-2.42,0-4.58.5-6.47,1.5-1.89,1-3.39,2.39-4.5,4.18-1.1,1.79-1.66,4-1.66,6.63l-9.31-4.1c0-6.1,1.31-11.34,3.94-15.7,2.63-4.36,6.21-7.73,10.73-10.1,4.52-2.37,9.63-3.55,15.31-3.55,5.37,0,10.18,1.21,14.44,3.63,4.26,2.42,7.65,5.79,10.18,10.1,2.52,4.32,3.79,9.47,3.79,15.47v49.08h-24.14ZM748.07,271.02v-44.82c0-3.89-1.18-6.92-3.55-9.07-2.37-2.16-5.29-3.24-8.76-3.24-2.42,0-4.58.5-6.47,1.5-1.89,1-3.39,2.39-4.5,4.18-1.1,1.79-1.66,4-1.66,6.63l-13.89-1.89c.21-6.52,1.76-12.12,4.66-16.81,2.89-4.68,6.73-8.31,11.52-10.89,4.79-2.58,10.18-3.87,16.17-3.87s11.13,1.24,15.7,3.71c4.58,2.47,8.21,6,10.89,10.57,2.68,4.58,4.03,10.07,4.03,16.49v47.5h-24.15Z", "M819.71,272.6c-7.05,0-13.33-1.74-18.86-5.21-5.52-3.47-9.89-8.21-13.1-14.2-3.21-6-4.81-12.83-4.81-20.51s1.6-14.52,4.81-20.51c3.21-6,7.57-10.73,13.1-14.2,5.52-3.47,11.81-5.21,18.86-5.21,5.15,0,9.81,1,13.97,3,4.15,2,7.55,4.76,10.18,8.29,2.63,3.53,4.1,7.55,4.42,12.07v33.14c-.32,4.52-1.76,8.55-4.34,12.07-2.58,3.53-5.97,6.29-10.18,8.29-4.21,2-8.89,3-14.05,3ZM824.6,250.82c5.15,0,9.31-1.71,12.47-5.13,3.16-3.42,4.73-7.76,4.73-13.02,0-3.58-.71-6.73-2.13-9.47-1.42-2.73-3.42-4.87-6-6.39-2.58-1.52-5.55-2.29-8.92-2.29s-6.34.76-8.91,2.29c-2.58,1.53-4.63,3.66-6.16,6.39-1.53,2.74-2.29,5.89-2.29,9.47s.74,6.58,2.21,9.31c1.47,2.74,3.52,4.89,6.15,6.47,2.63,1.58,5.58,2.37,8.84,2.37ZM840.86,271.02v-20.67l3.63-18.62-3.63-18.62v-18.78h23.67v76.69h-23.67Z", "M918.65,272.75c-7.89,0-15.04-1.74-21.46-5.21s-11.47-8.26-15.15-14.36c-3.68-6.1-5.52-12.94-5.52-20.51s1.87-14.54,5.6-20.59c3.73-6.05,8.81-10.81,15.23-14.28,6.42-3.47,13.62-5.21,21.62-5.21,6,0,11.49,1.03,16.49,3.08,5,2.05,9.44,5.13,13.33,9.23l-15.46,15.47c-1.79-2-3.87-3.47-6.23-4.42s-5.08-1.42-8.13-1.42c-3.47,0-6.55.76-9.23,2.29-2.68,1.53-4.79,3.63-6.31,6.31-1.53,2.68-2.29,5.81-2.29,9.39s.76,6.73,2.29,9.47c1.52,2.74,3.65,4.89,6.39,6.47,2.73,1.58,5.78,2.37,9.15,2.37,3.15,0,5.97-.55,8.44-1.66,2.47-1.1,4.6-2.66,6.39-4.66l15.31,15.47c-4,4.21-8.52,7.39-13.57,9.55-5.05,2.16-10.68,3.24-16.89,3.24Z", "M994.87,272.75c-7.89,0-15.02-1.76-21.38-5.29-6.37-3.52-11.39-8.34-15.07-14.44-3.68-6.1-5.52-12.94-5.52-20.51s1.84-14.36,5.52-20.36c3.68-6,8.68-10.76,14.99-14.28,6.31-3.52,13.47-5.29,21.46-5.29s15.15,1.74,21.46,5.21,11.31,8.23,14.99,14.28c3.68,6.05,5.52,12.86,5.52,20.44s-1.84,14.41-5.52,20.51c-3.68,6.1-8.68,10.92-14.99,14.44-6.31,3.53-13.47,5.29-21.46,5.29ZM994.87,250.82c3.47,0,6.52-.76,9.15-2.29,2.63-1.52,4.66-3.68,6.07-6.47,1.42-2.79,2.13-5.97,2.13-9.55s-.74-6.71-2.21-9.39c-1.47-2.68-3.5-4.79-6.08-6.31-2.58-1.52-5.6-2.29-9.07-2.29s-6.37.76-9,2.29c-2.63,1.53-4.68,3.66-6.15,6.39-1.47,2.74-2.21,5.89-2.21,9.47s.73,6.6,2.21,9.39c1.47,2.79,3.52,4.95,6.15,6.47,2.63,1.53,5.63,2.29,9,2.29Z", "M1085.77,272.75c-7.89,0-15.02-1.76-21.38-5.29-6.37-3.52-11.39-8.34-15.07-14.44-3.68-6.1-5.52-12.94-5.52-20.51s1.84-14.36,5.52-20.36c3.68-6,8.68-10.76,14.99-14.28,6.31-3.52,13.47-5.29,21.46-5.29s15.15,1.74,21.46,5.21,11.31,8.23,14.99,14.28c3.68,6.05,5.52,12.86,5.52,20.44s-1.84,14.41-5.52,20.51c-3.68,6.1-8.68,10.92-14.99,14.44-6.31,3.53-13.47,5.29-21.46,5.29ZM1085.77,250.82c3.47,0,6.52-.76,9.15-2.29,2.63-1.52,4.66-3.68,6.07-6.47,1.42-2.79,2.13-5.97,2.13-9.55s-.74-6.71-2.21-9.39c-1.47-2.68-3.5-4.79-6.08-6.31-2.58-1.52-5.6-2.29-9.07-2.29s-6.37.76-9,2.29c-2.63,1.53-4.68,3.66-6.15,6.39-1.47,2.74-2.21,5.89-2.21,9.47s.73,6.6,2.21,9.39c1.47,2.79,3.52,4.95,6.15,6.47,2.63,1.53,5.63,2.29,9,2.29Z", "M1139.74,271.02v-114.57h24.15v114.57h-24.15Z"]};
+const $=s=>document.querySelector(s);
+const logo=()=>`<svg viewBox="160 78 1012 274" fill="currentColor" role="img" aria-label="Climacool">${L.neutre.concat(L.word).map(d=>`<path d="${d}"/>`).join('')}</svg>`;
+$('#flogo').innerHTML=logo();
+$('#cf').addEventListener('submit',e=>{e.preventDefault();const ok=$('#ok');
+ if(!$('#fn').value.trim()||!$('#ft').value.trim()){ok.textContent='Indiquez votre nom et votre téléphone.';return}
+ ok.textContent='Merci ! Démonstration : ce formulaire n’est pas encore relié à un envoi.'});
+}
+</script>
+</body>
+</html>

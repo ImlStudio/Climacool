@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Climacool · propositions de site</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14213f;--red:#e23d5c;--light:#eef1f5;--mute:#5d6680}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 Inter,system-ui,sans-serif;color:var(--navy);background:var(--light)}
+main{max-width:1100px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,16px)}
+h1{font-size:clamp(34px,5vw,56px);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:1;margin:0}
+h1 span{display:inline-block;background:var(--red);color:#fff;padding:.05em .25em;margin-top:.1em}
+p.lead{color:var(--mute);font-size:18px;margin:18px 0 36px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+a.c{display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s}
+a.c:hover{transform:translateY(-3px)}
+a.c img{width:100%;aspect-ratio:2/1;object-fit:cover;object-position:right center;display:block}
+a.c div{padding:20px 22px 24px}
+a.c small{color:var(--red);font-weight:800;text-transform:uppercase;font-size:13px}
+a.c b{display:block;font-size:22px;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;margin:4px 0 8px}
+a.c span{color:var(--mute)}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Climacool<br><span>propositions de site</span></h1>
+  <p class="lead">Quatre versions à comparer : deux itérations du site avec le module « nombre de pièces », le site avec formulaire et la landing page clim à eau.</p>
+  <div class="grid">
+    <a class="c" href="single-page/"><img src="single-page/img/hero.jpg" alt=""><div><small>Module pièces · itération 2</small><b>Single page</b><span>Tout sur la même page, les trois types de clim présentés à la suite.</span></div></a>
+    <a class="c" href="multi-pages/"><img src="multi-pages/img/hero-multisplit.jpg" alt=""><div><small>Module pièces · itération 1</small><b>Multi-pages</b><span>Menu « Nos produits » et une sous-page par type de clim.</span></div></a>
+    <a class="c" href="formulaire/"><img src="formulaire/img/hero-mobile.jpg" alt=""><div><small>Variante</small><b>Site avec formulaire</b><span>Questionnaire en trois étapes et solutions selon le logement.</span></div></a>
+    <a class="c" href="landing-clim-a-eau/"><img src="landing-clim-a-eau/img/hero-eau.jpg" alt=""><div><small>Réseaux sociaux</small><b>Landing clim à eau</b><span>Les 5 raisons, l’offre, l’installation, le comparatif et le contact.</span></div></a>
+  </div>
+</main>
+</body>
+</html>
