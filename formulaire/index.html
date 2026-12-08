@@ -509,7 +509,7 @@ const HERO=[{img:'img/hero.jpg',name:'Split mural'},{img:'img/hero-multisplit.jp
  nav.innerHTML=`<span class="lab">${HERO[0].name}</span>`+(HERO.length>1?HERO.map((x,i)=>`<button type="button" aria-label="${x.name}" aria-current="${i===0}"></button>`).join(''):'');
  nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show([...nav.querySelectorAll('button')].indexOf(b));clearInterval(tm)});
  if(HERO.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)tm=setInterval(()=>show(h+1),6000);}
-/* Offres : split 19,99 € +10 €/split sur 72 mois. Clim à eau et mobile : tarifs à venir avec le catalogue */
+/* Offres : grille catalogue sur 72 mois (split Kanion, mobile Dingyi), clim à eau sur devis */
 /* Grille catalogue fournisseurs, TTC sur 72 mois : split Kanion 1 à 5 zones ; mobile Dingyi 7 000 / 9 000 / 12 000 BTU ; clim à eau sur devis */
 const MOIS=72,BASE=9.90;
 const SPL={1:39,2:49,3:59,4:69,5:79};
